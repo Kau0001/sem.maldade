@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sem Maldade | Official Store</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" href="./img/favicon.ico">
+    <link rel="stylesheet" href="src/css/styles.css">
+
+
+
+</head>
+<body>
+
+    <div id="tela-bloqueio">
+        <img src="img/logo.png" class="logo-bloqueio" alt="Logo Sem Maldade">
+        <h2 class="fonte-street" style="color: #000; margin-bottom: 30px; font-size: 3rem;">Acesso Restrito</h2>
+        <input type="password" id="pass-field" class="input-acesso" placeholder="DIGITE A SENHA" onkeypress="handleEnter(event)">
+        <button onclick="validaAcesso()" class="btn-acesso">Desbloquear</button>
+    </div>
+
+    <header>
+        <div style="width: 60px;"></div>
+        <img src="img/logo.png" class="logo-nav" alt="Logo">
+        <div class="cart-trigger" onclick="toggleCart()">
+            <span style="font-size: 30px;">🛒</span>
+            <div class="cart-badge" id="cart-count">0</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 class="fonte-street">VIVA SEM MALDADE</h1>
+    </section>
+
+    <main class="vitrine">
+        <h2 class="fonte-street titulo-secao">Drop 001 - Initium</h2>
+        
+        <div class="grid-produtos">
+            <div class="card-produto">
+                <div class="img-container">FOTO EM BREVE</div>
+                <h3 style="font-size: 1.6rem; margin-bottom: 10px;">Camiseta Classic Logo</h3>
+                <p style="color: var(--dourado); font-size: 1.4rem; font-weight: 900;">R$ 119,90</p>
+                <div class="sizes-container" id="sizes-p1">
+                    <button class="size-btn" onclick="selecionarTamanho(this, 'P', 'p1')">P</button>
+                    <button class="size-btn" onclick="selecionarTamanho(this, 'M', 'p1')">M</button>
+                    <button class="size-btn" onclick="selecionarTamanho(this, 'G', 'p1')">G</button>
+                    <button class="size-btn" onclick="selecionarTamanho(this, 'GG', 'p1')">GG</button>
+                </div>
+                <button class="btn-compra" onclick="adicionar('Camiseta Classic', 119.90, 'p1')">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="card-produto">
+                <div class="img-container">FOTO EM BREVE</div>
+                <h3 style="font-size: 1.6rem; margin-bottom: 10px;">Moletom Street Heavy</h3>
+                <p style="color: var(--dourado); font-size: 1.4rem; font-weight: 900;">R$ 249,90</p>
+                <div class="sizes-container" id="sizes-p2">
+                    <button class="size-btn" onclick="selecionarTamanho(this, 'P', 'p2')">P</button>
+                    <button class="size-btn" onclick="selecionarTamanho(this, 'M', 'p2')">M</button>
+                    <button class="size-btn" onclick="selecionarTamanho(this, 'G', 'p2')">G</button>
+                    <button class="size-btn" onclick="selecionarTamanho(this, 'GG', 'p2')">GG</button>
+                </div>
+                <button class="btn-compra" onclick="adicionar('Moletom Street', 249.90, 'p2')">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="carrinho-lateral">
+        <div class="cart-header">
+            <h2 class="fonte-street" style="color: var(--dourado); font-size: 2.2rem;">Meu Carrinho</h2>
+            <span style="cursor:pointer; font-size: 45px;" onclick="toggleCart()">×</span>
+        </div>
+
+        <div class="cart-items-list" id="cart-list">
+            </div>
+
+        <div class="frete-area">
+            <p>SIMULAR FRETE PARA SEU CEP:</p>
+            <div class="frete-input-group">
+                <input type="text" id="cep-input" placeholder="00000-000">
+                <button onclick="calcFrete()">CALCULAR</button>
+            </div>
+            <div id="frete-msg" style="margin-top: 10px; font-weight: bold; color: var(--dourado);"></div>
+        </div>
+
+        <div class="cart-footer">
+            <div style="display: flex; justify-content: space-between; font-size: 1.8rem; font-weight: 900; margin-bottom: 30px; border-top: 1px solid #333; padding-top: 20px;">
+                <span>TOTAL:</span>
+                <span>R$ <span id="cart-total">0,00</span></span>
+            </div>
+            <button class="checkout-btn btn-whats" onclick="checkoutWhats()">Finalizar pelo WhatsApp</button>
+            <button class="checkout-btn btn-insta" onclick="checkoutInsta()">Finalizar pelo Instagram</button>
+        </div>
+    </div>
+
+    <div class="sociais-fixos">
+        <a href="https://instagram.com/sem.maldade_________" target="_blank" class="social-icon" style="background: #fff;"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg"></a>
+        <a href="https://wa.me/5511989636387" target="_blank" class="social-icon" style="background: var(--whats);"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"></a>
+    </div>
+
+    <script src="src/js/script.js"></script>
+</body>
+</html>
